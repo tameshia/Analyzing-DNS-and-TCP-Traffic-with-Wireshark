@@ -12,10 +12,11 @@ Use Wireshark to capture and analyze basic network traffic, with a focus on DNS 
 ## Lab Description
 This lab focuses on using Wireshark to capture and analyze network traffic. Packet analysis is an important foundational skill in cybersecurity because it helps reveal how systems communicate, what protocols are in use, and how requests and responses move across a network.
 
-In this exercise, I used Wireshark to capture live traffic and examine DNS and TCP activity. I reviewed how DNS queries are used to resolve domain names and how TCP traffic supports connection-based communication between systems.
+In this exercise, I used Wireshark to capture live traffic on my Wi-Fi network interface and examine DNS and TCP activity. I reviewed how DNS queries are used to resolve domain names and how TCP traffic supports connection-based communication between systems.
 
 ## Skills Demonstrated
 - Capturing live network traffic in Wireshark
+- Identifying an active network interface
 - Applying protocol filters to isolate traffic
 - Identifying DNS queries and responses
 - Reviewing basic TCP communication
@@ -33,19 +34,25 @@ Reviewing DNS and TCP traffic helps build a stronger understanding of how common
 
 ---
 
-Open **Wireshark** and select the network interface you want to capture traffic from.
+Open **Wireshark**. On the main screen, review the available network interfaces and identify the interface currently handling active traffic.
+
+For this lab, I selected the **Wi-Fi** network interface because it was the active connection being used on my system.
 
 ![Wireshark interface selection](screenshots/wireshark-interface-selection.png)
 
 ---
 
-Start the packet capture on the active network interface.
+To begin capturing traffic, double-click the **Wi-Fi** interface. Wireshark immediately starts a live packet capture on the selected interface.
+
+As packets begin appearing in the top pane, Wireshark displays traffic in real time, including source and destination information, protocols, and packet length.
 
 ![Wireshark live capture](screenshots/wireshark-live-capture.png)
 
 ---
 
-To generate DNS traffic, open a web browser and visit a website or use a command such as `nslookup` to query a domain.
+To generate DNS traffic for analysis, open a web browser and visit a website, or use a command such as `nslookup` to query a domain name. This creates network activity that Wireshark can capture and display.
+
+For this lab, I generated traffic after starting the capture so I could review both DNS and TCP packets in the results.
 
 ![Generated DNS traffic](screenshots/generated-dns-traffic.png)
 
