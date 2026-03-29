@@ -62,3 +62,114 @@ In Wireshark, use the display filter:
 
 ```text
 dns
+```
+
+Then press **Enter** or click the blue arrow to apply the filter. This displays DNS traffic and helps isolate DNS queries and responses from other packets in the capture.
+
+![DNS filter results](screenshots/dns-filter-results.png)
+
+---
+
+Select a DNS packet and review the packet details in the middle pane. Focus on items such as:
+- query name
+- query type
+- source IP address
+- destination IP address
+- response data if present
+
+The packet details pane helps break down the contents of each packet so you can better understand what information is being sent and received.
+
+![DNS packet details](screenshots/dns-packet-details.png)
+
+---
+
+To review TCP traffic, use the display filter:
+
+```text
+tcp
+```
+
+Then press **Enter** or click the blue arrow to apply the filter. This displays TCP packets and helps isolate connection-based communication.
+
+![TCP filter results](screenshots/tcp-filter-results.png)
+
+---
+
+Select a TCP packet and review details such as:
+- source IP address
+- destination IP address
+- source port
+- destination port
+- sequence number
+- acknowledgment number
+- TCP flags
+
+These fields help show how the communication is structured and can provide insight into how a connection is established and maintained.
+
+![TCP packet details](screenshots/tcp-packet-details.png)
+
+---
+
+After reviewing the packet capture, stop the capture by clicking the red **Stop** button in the toolbar. This ends the live capture and allows you to review the collected packets more easily.
+
+---
+
+Review the traffic for patterns in communication. For example, DNS packets may appear before a web connection is established, and TCP packets may show connection setup and ongoing communication between devices.
+
+## Key Packet Fields to Review
+When reviewing packets in Wireshark, I focused on the following fields:
+
+### DNS
+- **Source** – the sender of the packet
+- **Destination** – the receiver of the packet
+- **Protocol** – identifies the traffic as DNS
+- **Query Name** – the domain name being requested
+- **Query Type** – the type of DNS record requested
+- **Response Data** – the resolved IP address or returned answer
+
+### TCP
+- **Source Port** – the sender’s port number
+- **Destination Port** – the receiver’s port number
+- **Sequence Number** – helps track the order of transmitted data
+- **Acknowledgment Number** – confirms received data
+- **Flags** – indicates packet purpose, such as SYN, ACK, or FIN
+- **Length** – shows the size of the packet payload
+
+## Analysis Notes
+When reviewing DNS traffic, I looked for:
+- domain names being queried
+- successful responses
+- the relationship between DNS requests and later network communication
+
+When reviewing TCP traffic, I looked for:
+- source and destination ports
+- evidence of connection establishment
+- packet flow between systems
+- general communication patterns between client and server
+
+Reviewing both DNS and TCP traffic together helps show how systems first resolve a name and then begin communication with the destination.
+
+## Example Investigation Questions
+While reviewing the packet capture, I asked the following questions:
+- What domain names are being queried?
+- Did the DNS server return a successful response?
+- Which IP address was returned for the requested domain?
+- What ports are being used in the TCP communication?
+- Can I identify the beginning of a TCP connection?
+- Does the packet flow match expected client-server behavior?
+
+## Key Takeaways
+- Wireshark can be used to capture and analyze live network traffic.
+- DNS traffic shows how domain names are resolved into IP addresses.
+- TCP traffic shows connection-based communication between systems.
+- Display filters help isolate specific protocols for analysis.
+- Reviewing packet details helps build foundational network security and troubleshooting skills.
+
+## Why This Matters
+Knowing how to capture and analyze network traffic is a useful foundational skill in IT and cybersecurity. Help desk staff, system administrators, and security analysts use packet analysis to troubleshoot connectivity issues, verify communication patterns, and better understand how systems interact across a network.
+
+---
+
+## Navigation
+
+[⬅ Back to Main README](https://github.com/tameshia/Cybersecurity-Labs) | [⬅ Previous Lab](https://github.com/tameshia/Configuring-Windows-Defender-Firewall-Rules) | [⏭ Next Lab →](https://github.com/tameshia/Exploring-Web-Application-Security-with-OWASP-Juice-Shop)
